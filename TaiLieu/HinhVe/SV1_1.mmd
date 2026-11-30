@@ -1,0 +1,11 @@
+flowchart TD
+    A[Khởi động và đọc NVS] --> B{Kẹt/đang chạy dở/lỗi NVS?}
+    B -- Có --> C[Giữ khóa, không phát PWM]
+    B -- Không --> D[Khôi phục vị trí mô hình đã hoàn tất]
+    C --> E[Đọc hành trình và reset]
+    D --> E
+    E --> F[Kiểm tra xung đột và timeout]
+    F --> G[Nhận MQTT, xử lý lệnh nếu được phép]
+    G --> H[Điều khiển servo và đọc cảm biến]
+    H --> I[Gửi phản hồi MQTT khi thay đổi]
+    I --> E

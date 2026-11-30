@@ -1,0 +1,8 @@
+flowchart TD
+    A["Ứng dụng Blynk và một đường Voice"] --> B["Middleware Node-RED phân xử và lịch"]
+    B --> C["Network MQTT qua Wi-Fi"]
+    C --> D["Physical ESP32 LDR DHT22 servo và hành trình"]
+    D --> C
+    C --> B
+    B --> A
+    B --> E["Telegram truy vấn và cảnh báo"]

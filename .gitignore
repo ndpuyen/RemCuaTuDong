@@ -1,0 +1,11 @@
+# Thu muc build PlatformIO
+.pio/
+
+# Thu muc chay cuc bo Node-RED (chua Auth Token Blynk va node_modules nang)
+.node-red-remcua/
+node_modules/
+
+# File backup cu va cache Python
+backups/
+**/__pycache__/
+*.pyc

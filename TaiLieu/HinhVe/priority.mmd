@@ -1,0 +1,10 @@
+flowchart TD
+    A["Nhận yêu cầu hoặc dữ liệu mới"] --> B{"Khóa kẹt hoặc chưa đồng bộ?"}
+    B -- Có --> C["Hủy pending và chặn chuyển động"]
+    B -- Không --> D{"Lệnh tay còn TTL 30 giây?"}
+    D -- Có --> E["Chọn lệnh tay"]
+    D -- Không --> F{"Lịch còn TTL 60 giây?"}
+    F -- Có --> G["Chọn lịch"]
+    F -- Không --> H{"Nóng và dữ liệu nhiệt độ còn hạn?"}
+    H -- Có --> I["Yêu cầu đóng"]
+    H -- Không --> J["Đánh giá ánh sáng còn hạn và ổn định đủ 3 giây"]

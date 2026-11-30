@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "author": "Nhom 15 - SV1",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -150,
+      "left": -260,
+      "attrs": {
+        "lux": "500"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 40,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -160,
+      "left": 290,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "40"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "faultSwitch",
+      "top": 180,
+      "left": -250,
+      "attrs": {
+        "value": "",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "limitOpen",
+      "top": 290,
+      "left": -250,
+      "attrs": { "value": "", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "limitClosed",
+      "top": 400,
+      "left": -250,
+      "attrs": { "value": "", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "resetJam",
+      "top": 290,
+      "left": 300,
+      "attrs": { "color": "blue", "label": "RESET JAM (R)", "key": "R", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelOpen",
+      "top": 250,
+      "left": -250,
+      "attrs": { "text": "MO HET (32)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelClosed",
+      "top": 360,
+      "left": -250,
+      "attrs": { "text": "DONG HET (33)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelLdrFault",
+      "top": 135,
+      "left": -250,
+      "attrs": { "text": "LOI LDR (27)" }
+    }
+  ],
+  "connections": [
+    ["ldr1:VCC", "esp:3V3", "red", []],
+    ["ldr1:GND", "esp:GND.1", "black", []],
+    ["ldr1:AO", "esp:34", "green", []],
+    ["servo1:V+", "esp:5V", "red", []],
+    ["servo1:GND", "esp:GND.1", "black", []],
+    ["servo1:PWM", "esp:18", "orange", []],
+    ["dht1:VCC", "esp:3V3", "red", []],
+    ["dht1:SDA", "esp:21", "green", []],
+    ["dht1:GND", "esp:GND.1", "black", []],
+    ["faultSwitch:2", "esp:27", "purple", []],
+    ["faultSwitch:3", "esp:GND.1", "black", []],
+    ["limitOpen:2", "esp:32", "blue", []],
+    ["limitOpen:3", "esp:GND.1", "black", []],
+    ["limitClosed:2", "esp:33", "blue", []],
+    ["limitClosed:3", "esp:GND.1", "black", []],
+    ["resetJam:1.l", "esp:25", "purple", []],
+    ["resetJam:2.l", "esp:GND.1", "black", []],
+    ["esp:17", "$serialMonitor:RX", "blue", []],
+    ["esp:16", "$serialMonitor:TX", "purple", []]
+  ],
+  "dependencies": {},
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf",
+    "convertEol": false
+  }
+}

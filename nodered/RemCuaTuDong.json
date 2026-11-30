@@ -1,0 +1,1685 @@
+[
+  {
+    "id": "549db2216fda82ca",
+    "type": "tab",
+    "label": "MainFlow_SmartCurtain",
+    "disabled": false,
+    "info": "Main SV2 + Blynk SV3. One arbiter / one heartbeat. Manual 30s; schedule VN 06:00/18:00; temperature 30/28C; ADC hold 3s, stale >5s. Blynk: configure token and enable its client. Endpoint completion requires matching ESP32 JSON state and limit switch."
+  },
+  {
+    "id": "2845b5057508a9ec",
+    "type": "group",
+    "z": "549db2216fda82ca",
+    "name": "01. MQTT THIẾT BỊ - dữ liệu vào",
+    "style": {
+      "label": true,
+      "fill": "#edf4ff",
+      "stroke": "#9ab7df",
+      "color": "#244d7b"
+    },
+    "nodes": [
+      "c5fa69e8967ae69d",
+      "bf0e4ed6ba695230",
+      "7af91dcf6d296064",
+      "5cad08d57896b436",
+      "77beabc70f4310e4",
+      "e0cf5f12b3a4a344",
+      "319cf63b70767959",
+      "6bc20b3fc284a508",
+      "6275bbba3133129a",
+      "e5e881a6eeb3099b",
+      "b8cf63d8692c7c77",
+      "39fa6cf4eaa5f989",
+      "836baaa8c88eb92f",
+      "287c07bead489abc",
+      "3cf274c0ec9810a6",
+      "1ac3c3069c4c2016",
+      "3e1c0d132b56a59c",
+      "676d7ba803598e12",
+      "1ee2d4a3ffe99a11",
+      "232758955958d7f5",
+      "377406fe0c2dbd72"
+    ],
+    "x": 144,
+    "y": 59,
+    "w": 652,
+    "h": 657
+  },
+  {
+    "id": "5faa49c7110e35db",
+    "type": "group",
+    "z": "549db2216fda82ca",
+    "name": "02. PHÂN XỬ VÀ GỬI LỆNH",
+    "style": {
+      "label": true,
+      "fill": "#fff3e5",
+      "stroke": "#dfb588",
+      "color": "#80562d"
+    },
+    "nodes": [
+      "bbc310d72f452461",
+      "d1895798adb5f32b",
+      "39bfcaf8d7f2be83",
+      "aa50eba7974e105b",
+      "90bfbe59a7ced663",
+      "8a4ddea3b0b5912f",
+      "d0876f093fe326ad"
+    ],
+    "x": 904,
+    "y": 119,
+    "w": 832,
+    "h": 522
+  },
+  {
+    "id": "4133a8cd16aacfbe",
+    "type": "group",
+    "z": "549db2216fda82ca",
+    "name": "03. BLYNK",
+    "style": {
+      "label": true,
+      "fill": "#eaf7f1",
+      "stroke": "#9dcab6",
+      "color": "#28624e"
+    },
+    "nodes": [
+      "31f4fb95510fa5af",
+      "047391dbcd072a7c",
+      "56209b977322664b",
+      "fdc3d4a702734beb",
+      "56da4053308b5a39",
+      "a6673d7f52ea5eec",
+      "d0cf38e468a6cad9",
+      "bb004f0917be4611",
+      "bc38e1cc125de018",
+      "8dc54d0bc097ed72",
+      "e34f82d2ceb7db26",
+      "846b7d796b307c6c",
+      "972b2af3ca5e438f",
+      "d49d1017299fb6a7"
+    ],
+    "x": 914,
+    "y": 699,
+    "w": 817,
+    "h": 572
+  },
+  {
+    "id": "5246b509a5061790",
+    "type": "group",
+    "z": "549db2216fda82ca",
+    "name": "04. HEARTBEAT BỘ ĐIỀU KHIỂN",
+    "style": {
+      "label": true,
+      "fill": "#f0effb",
+      "stroke": "#b5b0d5",
+      "color": "#514777"
+    },
+    "nodes": [
+      "81e455cc5d66ed70",
+      "7789adbee0910fe7"
+    ],
+    "x": 154,
+    "y": 759,
+    "w": 612,
+    "h": 82
+  },
+  {
+    "id": "1eb27c1e64170142",
+    "type": "group",
+    "z": "549db2216fda82ca",
+    "name": "05. THỬ LỆNH THIẾT BỊ THỦ CÔNG",
+    "style": {
+      "label": true,
+      "fill": "#fffbe3",
+      "stroke": "#d5c57f",
+      "color": "#776222"
+    },
+    "nodes": [
+      "6db1c54e2040c198",
+      "827d6b55ec983bb2",
+      "149a7f47cce2baed",
+      "19c6945c778391ec"
+    ],
+    "x": 204,
+    "y": 919,
+    "w": 527,
+    "h": 242
+  },
+  {
+    "id": "c5fa69e8967ae69d",
+    "type": "comment",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "ESP32 → MQTT · Link chuyển tiếp sang phân xử/Blynk",
+    "info": "",
+    "x": 440,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "d0876f093fe326ad",
+    "type": "comment",
+    "z": "549db2216fda82ca",
+    "g": "5faa49c7110e35db",
+    "name": "ADC ≤1400 đóng · ≥2200 mở · giữ ngưỡng 3 giây",
+    "info": "",
+    "x": 1320,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "bf0e4ed6ba695230",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "LDR · ánh sáng ADC",
+    "topic": "remcuatudong/sensor/light",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 270,
+    "y": 170,
+    "wires": [
+      [
+        "7af91dcf6d296064"
+      ]
+    ]
+  },
+  {
+    "id": "d1895798adb5f32b",
+    "type": "function",
+    "z": "549db2216fda82ca",
+    "g": "5faa49c7110e35db",
+    "name": "Phân xử ánh sáng / lịch / lệnh tay / nhiệt độ",
+    "func": "\nconst now = Date.now();\n\nconst state = context.get(\"curtain\") || {\n    online: false,\n    actual: null,\n    actualPosition: null,\n    automatic: null,\n    manual: null,\n    schedule: null,\n    adc: null,\n    adcAt: 0,\n    pending: null,\n    fault: false,\n    jammed: false,\n    sent: null,\n    temperature: null,\n    temperatureAt: 0,\n    hot: false,\n    ready: false,\n    device: null,\n    deviceAt: 0,\n    ackTimeout: false,\n    lastNow: now\n};\n\nconst topic = String(msg.topic || \"\");\n// Controller wall-clock observation budget; firmware endpoint timeout stays 8s.\nconst setting = typeof env !== \"undefined\" ? Number(env.get(\"ACK_WAIT_MS\")) : NaN;\nconst ACK_WAIT_MS = Number.isFinite(setting) && setting >= 10000 && setting <= 60000 ? setting : 30000;\nconst TEMP_STALE_MS = 15000;\n\n// =====================================================\n// 0. MIGRATE OLD CONTEXT\n// =====================================================\n\nif (state.actualPosition === undefined) {\n    state.actualPosition =\n        state.actual === \"OPEN\" ? 100 :\n            state.actual === \"CLOSED\" ? 0 : null;\n}\n\nif (typeof state.jammed !== \"boolean\") state.jammed = false;\nif (typeof state.hot !== \"boolean\") state.hot = false;\nif (state.temperature === undefined) state.temperature = null;\nif (state.temperatureAt === undefined) state.temperatureAt = 0;\n\n// =====================================================\n// 1. COMMAND / POSITION HELPERS\n// =====================================================\n\nconst percent = value => {\n    if (typeof value !== \"string\" && typeof value !== \"number\") {\n        return null;\n    }\n\n    const text = String(value).trim().toUpperCase();\n\n    if (text === \"OPEN\") return 100;\n    if (text === \"CLOSE\") return 0;\n\n    const digits = text.startsWith(\"SET:\")\n        ? text.slice(4)\n        : text;\n\n    if (!/^\\d{1,3}$/.test(digits)) return null;\n\n    const p = Number(digits);\n\n    return p >= 0 && p <= 100 ? p : null;\n};\n\nconst command = value => {\n    const p = percent(value);\n\n    return p === null ? null :\n        p === 100 ? \"OPEN\" :\n            p === 0 ? \"CLOSE\" :\n                \"SET:\" + p;\n};\n\nconst debug = note => ({payload: {\n    note, online: state.online, ready: state.ready, jammed: state.jammed,\n    ldrFault: state.fault, adc: state.adc, temperature: state.temperature, hot: state.hot,\n    actual: state.device, manual: state.manual, schedule: state.schedule,\n    automatic: state.automatic, pendingCommand: state.sent, ackTimeout: state.ackTimeout\n}});\nfunction finish(note, outgoing = null) {\n    context.set(\"curtain\", state);\n    node.status({fill: state.jammed || state.ackTimeout ? \"red\" : state.ready ? \"green\" : \"yellow\",\n        shape: state.ready ? \"dot\" : \"ring\", text: note});\n    return [outgoing, topic === \"remcuatudong/controller/tick\" && !outgoing ? null : debug(note)];\n}\nfunction clearLight() { state.adc = null; state.adcAt = 0; state.pending = null; state.automatic = null; }\nfunction clearIntent() {\n    clearLight(); state.manual = null; state.schedule = null; state.sent = null;\n    state.temperature = null; state.temperatureAt = 0; state.hot = false;\n}\nfunction unsync() { clearIntent(); state.ready = false; state.device = null; state.deviceAt = 0; }\nfunction validState(d) {\n    if (!d || typeof d !== \"object\" || Array.isArray(d)) return false;\n    if (![d.position, d.target].every(v => Number.isInteger(v) && v >= 0 && v <= 100)) return false;\n    if (![\"moving\", \"jammed\", \"awaiting_command\", \"limit_open\", \"limit_closed\"].every(k => typeof d[k] === \"boolean\")) return false;\n    if (![\"NONE\", \"ENDPOINT_TIMEOUT\", \"LIMIT_CONFLICT\", \"INTERRUPTED\", \"STORAGE\"].includes(d.fault)) return false;\n    if (d.jammed) return d.status === \"JAMMED\" && d.fault !== \"NONE\" && !d.moving && d.awaiting_command;\n    if (d.fault !== \"NONE\" || d.limit_open && d.limit_closed) return false;\n    if (d.awaiting_command) return !d.moving && d.status === \"STOPPED\";\n    if (d.moving) return [\"MOVING_OPEN\", \"MOVING_CLOSE\"].includes(d.status);\n    return d.target === d.position && d.status === (d.position === 0 ? \"CLOSED\" : d.position === 100 ? \"OPEN\" : \"PARTIAL\");\n}\nfunction reached(d, p) {\n    return d && !d.jammed && !d.moving && !d.awaiting_command && d.position === p && d.target === p &&\n        (p === 0 ? d.status === \"CLOSED\" && d.limit_closed : p === 100 ? d.status === \"OPEN\" && d.limit_open : d.status === \"PARTIAL\");\n}\nif (now < state.lastNow) { unsync(); state.ackTimeout = false; }\nstate.lastNow = now;\nif (state.deviceAt > 0 && now - state.deviceAt > 7000) unsync();\nif (state.temperatureAt > 0 && now - state.temperatureAt > TEMP_STALE_MS) {\n    state.temperature = null; state.temperatureAt = 0; state.hot = false;\n}\nif (msg.status && msg.status.source) {\n    unsync(); state.online = false; state.ackTimeout = false;\n    return finish(\"MQTT connection changed: wait for fresh device state\");\n}\nif (state.sent && now >= state.sent.deadline) {\n    unsync(); state.ackTimeout = true;\n    return finish(\"ACK TIMEOUT: inspect device, then Resync; no automatic retry\");\n}\n\n// =====================================================\n// 2. ADC STALE PROTECTION - 5 SECONDS\n// =====================================================\n\nif (state.adcAt > 0 && now - state.adcAt > 5000) {\n    if (state.pending) {\n        node.warn(\"LDR: ADC STALE > 5s - HUY THOI GIAN CHO CU\");\n    }\n\n    clearLight();\n}\n\n// =====================================================\n// 3. EXPIRE MANUAL / SCHEDULE TTL\n// =====================================================\n\nif (state.manual && state.manual.until <= now) {\n    state.manual = null;\n    node.warn(\"MANUAL: HET HAN\");\n}\n\nif (state.schedule && state.schedule.until <= now) {\n    state.schedule = null;\n    node.warn(\"SCHEDULE: HET HAN\");\n}\n\n// =====================================================\n// 4. RECEIVE ADC / LIGHT SENSOR\n// =====================================================\n\nif (topic === \"remcuatudong/sensor/light\") {\n\n    const rawAdc = msg.payload;\n    const adc = (typeof rawAdc === \"number\" || typeof rawAdc === \"string\" && rawAdc.trim() !== \"\") ? Number(rawAdc) : NaN;\n\n    if (!Number.isInteger(adc) || adc < 0 || adc > 4095) {\n        node.warn(\"ADC invalid: \" + msg.payload);\n        clearLight(); return finish(\"ADC invalid\");\n    }\n\n    if (!state.ready || state.ackTimeout || msg.retain === true) {\n        clearLight(); return finish(\"ADC ignored until fresh device state\");\n    }\n    if (!state.fault && !state.jammed) {\n        state.adc = adc;\n        state.adcAt = now;\n\n        const wanted =\n            adc <= 1400 ? \"CLOSE\" :\n                adc >= 2200 ? \"OPEN\" : null;\n\n        if (wanted === null || wanted === state.automatic) {\n\n            if (state.pending) {\n                node.warn(\"LDR: HUY DOI TRANG THAI - ANH SANG DOI LAI\");\n            }\n\n            state.pending = null;\n            if (wanted === null) state.automatic = null;\n\n        } else if (!state.pending || state.pending.command !== wanted) {\n\n            state.pending = {\n                command: wanted,\n                since: now\n            };\n\n            node.warn(\"LDR: CHO \" + wanted + \" ON DINH 3 GIAY\");\n\n        } else if (now - state.pending.since >= 3000) {\n\n            state.automatic = wanted;\n            state.pending = null;\n\n            node.warn(\"LDR: DA ON DINH 3 GIAY -> \" + wanted);\n        }\n    }\n\n    // =====================================================\n    // 5. RECEIVE DHT22 TEMPERATURE\n    // =====================================================\n\n} else if (topic === \"remcuatudong/sensor/temperature\") {\n\n    let rawTemperature = msg.payload;\n\n    if (rawTemperature !== null && typeof rawTemperature === \"object\") {\n        rawTemperature =\n            rawTemperature.temperature ??\n            rawTemperature.temp ??\n            rawTemperature.t;\n    }\n\n    let temperature = null;\n\n    if (typeof rawTemperature === \"number\") {\n        temperature = rawTemperature;\n    } else if (typeof rawTemperature === \"string\") {\n        const value = rawTemperature\n            .trim()\n            .replace(/°?\\s*C$/i, \"\")\n            .trim();\n\n        if (value !== \"\") {\n            temperature = Number(value);\n        }\n    }\n\n    if (!Number.isFinite(temperature) ||\n        temperature < -40 ||\n        temperature > 80) {\n\n        node.warn(\"DHT22: NHIET DO KHONG HOP LE - \" + JSON.stringify(msg.payload));\n        state.hot = false; state.temperature = null; state.temperatureAt = 0; return finish(\"Temperature invalid\");\n    }\n\n    if (!state.ready || state.jammed || state.ackTimeout || msg.retain === true) {\n        state.hot = false; state.temperature = null; state.temperatureAt = 0;\n        return finish(\"Temperature ignored until fresh device state\");\n    }\n    state.temperature = temperature;\n    state.temperatureAt = now;\n\n    const previousHot = state.hot;\n\n    if (temperature >= 30) {\n        state.hot = true;\n    } else if (temperature <= 28) {\n        state.hot = false;\n    }\n    // 28-30°C: giữ nguyên trạng thái HOT trước đó.\n\n    if (!previousHot && state.hot) {\n        node.warn(\"TEMPERATURE: HOT ON (\" + temperature + \"C) -> YEU CAU CLOSE\");\n    } else if (previousHot && !state.hot) {\n        node.warn(\"TEMPERATURE: HOT OFF (\" + temperature + \"C) -> TRA QUYEN DIEU KHIEN\");\n    } else {\n        node.warn(\"TEMPERATURE: \" + temperature + \"C | HOT=\" + state.hot);\n    }\n\n    // =====================================================\n    // 6. RECEIVE DEVICE STATUS\n    // =====================================================\n\n} else if (topic === \"remcuatudong/status\" || topic === \"remcuatudong/position\") {\n    // Legacy display topics never confirm movement completion or unlock motion.\n    return finish(\"Display-only status/position; ACK requires complete JSON state\");\n} else if (topic === \"remcuatudong/state\") {\n    let d = msg.payload;\n    try { if (typeof d === \"string\") d = JSON.parse(d); } catch (_) { d = null; }\n    if (!validState(d)) { unsync(); return finish(\"Invalid device state: movement blocked\"); }\n    if (d.jammed) {\n        unsync(); state.jammed = true; state.device = d; state.ackTimeout = false;\n        return finish(\"JAMMED: movement blocked\");\n    }\n    if (msg.retain === true || !state.online || state.jammed !== false)\n        return finish(\"Wait for ONLINE, CLEARED and live JSON state\");\n    if (d.awaiting_command && state.device && !state.device.awaiting_command) unsync();\n    state.device = d; state.deviceAt = now;\n    state.actual = d.status; state.actualPosition = d.position;\n    if (!state.ackTimeout) state.ready = true;\n    if (state.sent && now > state.sent.at && reached(d, percent(state.sent.command))) {\n        state.sent = null; node.warn(\"ACK: complete device state with matching position/end-stop\");\n    }\n} else if (topic === \"remcuatudong/availability\") {\n\n    const availability = String(msg.payload).trim().toUpperCase();\n\n    if (![\"ONLINE\", \"OFFLINE\"].includes(availability)) return finish(\"Invalid availability\");\n    state.online = availability === \"ONLINE\";\n\n    if (!state.online) {\n        unsync(); state.ackTimeout = false;\n        state.actual = null;\n        state.actualPosition = null;\n        state.adc = null;\n        state.adcAt = 0;\n        state.automatic = null;\n        state.pending = null;\n        state.sent = null;\n        state.temperature = null;\n        state.temperatureAt = 0;\n        state.hot = false;\n\n        // Không tự xóa JAMMED khi thiết bị mất kết nối.\n        // Chỉ sự kiện CLEARED hợp lệ mới mở khóa.\n    }\n\n    // =====================================================\n    // 9. LDR FAULT EVENT\n    // =====================================================\n\n} else if (topic === \"remcuatudong/event/fault\") {\n\n    const fault = String(msg.payload).trim().toUpperCase();\n\n    if (fault !== \"LDR_SIM_FAULT_ON\" &&\n        fault !== \"LDR_SIM_FAULT_OFF\") {\n\n        node.warn(\"Fault event invalid: \" + msg.payload);\n        return finish(\"Fault event invalid\");\n    }\n\n    clearLight();\n    state.fault = fault === \"LDR_SIM_FAULT_ON\";\n    state.pending = null;\n    state.adcAt = 0;\n\n    if (state.fault) {\n        state.adc = null;\n        node.warn(\"LDR FAULT: TAM DUNG DIEU KHIEN TU DONG BANG ANH SANG\");\n    } else {\n        node.warn(\"LDR FAULT: DA XOA LOI\");\n    }\n\n    // =====================================================\n    // 10. JAMMED / CLEARED SAFETY EVENT\n    // =====================================================\n\n} else if (topic === \"remcuatudong/event/jam\") {\n\n    const jam = String(msg.payload).trim().toUpperCase();\n\n    if (jam === \"JAMMED\") {\n\n        unsync(); state.ackTimeout = false;\n        state.jammed = true;\n\n        // Hủy các lệnh đang chờ để tránh chạy lại bất ngờ.\n        state.manual = null;\n        state.schedule = null;\n        state.automatic = null;\n\n        state.pending = null;\n        state.sent = null;\n\n        // Yêu cầu ADC mới sau khi mở khóa.\n        state.adc = null;\n        state.adcAt = 0;\n\n        node.warn(\"SAFETY: JAMMED - KHOA TAT CA LENH DIEU KHIEN\");\n\n    } else if (jam === \"CLEARED\") {\n\n        unsync(); state.ackTimeout = false;\n        state.jammed = false;\n\n        state.manual = null;\n        state.schedule = null;\n        state.automatic = null;\n\n        state.pending = null;\n        state.sent = null;\n\n        // Chờ dữ liệu cảm biến mới sau khi mở khóa.\n        state.adc = null;\n        state.adcAt = 0;\n\n        node.warn(\"SAFETY: CLEARED - DA MO KHOA, CHO DU LIEU/LENH MOI\");\n\n    } else {\n\n        node.warn(\"Jam event invalid: \" + msg.payload);\n        return finish(\"Jam event invalid\");\n    }\n\n    // =====================================================\n    // 11. MANUAL COMMAND REQUEST - BLYNK / VOICE\n    // =====================================================\n\n} else if (topic === \"remcuatudong/request/manual\") {\n\n    if (state.jammed) {\n        node.warn(\"MANUAL REJECTED: JAMMED - HE THONG DANG KHOA\");\n        return finish(\"Manual rejected: JAMMED\");\n    }\n\n    if (!state.online || !state.ready || state.ackTimeout || msg.retain === true)\n        return finish(\"Manual rejected: device not synchronized\");\n    const desired = command(msg.payload);\n\n    if (!desired) {\n        node.warn(\"Invalid manual command: \" + msg.payload);\n        return finish(\"Invalid manual command\");\n    }\n\n    const ttl = 30000;\n\n    state.manual = {\n        command: desired,\n        until: now + ttl\n    };\n\n    node.warn(\"MANUAL: \" + desired + \" | TTL=\" + Math.round(ttl / 1000) + \"s\");\n\n    // =====================================================\n    // 12. SCHEDULE REQUEST\n    // =====================================================\n\n} else if (topic === \"remcuatudong/request/schedule\") {\n\n    if (state.jammed) {\n        node.warn(\"SCHEDULE REJECTED: JAMMED - HE THONG DANG KHOA\");\n        return finish(\"Schedule rejected: JAMMED\");\n    }\n\n    if (!state.online || !state.ready || state.ackTimeout || msg.retain === true)\n        return finish(\"Schedule rejected: device not synchronized\");\n    if (String(msg.payload).trim().toUpperCase() === \"CLEAR\") {\n\n        state.schedule = null;\n\n    } else {\n\n        const desired = command(msg.payload);\n        const until = Number(msg.validUntil);\n\n        if (![0, 100].includes(percent(desired)) || !Number.isFinite(until) || until <= now || until > now + 60000) {\n            node.warn(\"Invalid schedule: need OPEN/CLOSE/SET:0..100 and validUntil\");\n            return finish(\"Invalid schedule\");\n        }\n\n        state.schedule = {\n            command: desired,\n            until: until\n        };\n\n        node.warn(\"SCHEDULE: \" + desired + \" | TTL=\" + Math.round((until - now) / 1000) + \"s\");\n    }\n\n    // =====================================================\n    // 13. CONTROLLER TICK\n    // =====================================================\n\n} else if (topic === \"remcuatudong/controller/resync\") {\n    unsync(); state.ackTimeout = false;\n    return finish(\"Resync: wait for fresh device state, then a NEW request\");\n} else if (topic === \"remcuatudong/controller/tick\") {\n\n    // Timer completion is allowed only while the ADC sample is still fresh.\n    if (state.pending && state.adcAt > 0 && now - state.adcAt <= 5000 &&\n        now - state.pending.since >= 3000 && state.ready && !state.fault && !state.jammed) {\n        state.automatic = state.pending.command; state.pending = null;\n    }\n\n} else {\n\n    return [null, debug(\"Ignored topic: \" + topic)];\n}\n\n// =====================================================\n// 14. PRIORITY\n// JAMMED > MANUAL > SCHEDULE > TEMPERATURE > LIGHT\n// =====================================================\n\nconst mode =\n    state.jammed ? \"jammed\" :\n        state.manual ? \"manual\" :\n            state.schedule ? \"schedule\" :\n                state.hot ? \"temperature\" :\n                    \"light\";\n\nconst desired =\n    state.jammed ? null :\n        state.manual ? state.manual.command :\n            state.schedule ? state.schedule.command :\n                state.hot ? \"CLOSE\" :\n                    state.automatic;\n\nconst expectedPosition = percent(desired);\n\n// =====================================================\n// 15. SENSOR FRESHNESS / SAFETY GATE\n// =====================================================\n\nconst sensorFresh =\n    state.adcAt > 0 &&\n    now - state.adcAt <= 5000;\n\n// Chỉ chế độ ánh sáng phụ thuộc ADC.\n// JAMMED luôn khóa gửi lệnh.\nconst maySend =\n    state.online && state.ready && !state.ackTimeout &&\n    !state.jammed &&\n    (\n        mode !== \"light\" ||\n        (sensorFresh && !state.fault)\n    );\n\n// =====================================================\n// 16. SEND CONTROL COMMAND / ACK WATCH\n// =====================================================\n\nconst shouldSend =\n    maySend &&\n    desired !== null &&\n    expectedPosition !== null &&\n    !reached(state.device, expectedPosition) &&\n    (!state.sent || state.sent.command !== desired);\n\nif (shouldSend) {\n    state.sent = {\n        command: desired,\n        at: now, deadline: now + ACK_WAIT_MS\n    };\n}\n\n// =====================================================\n// 17. SAVE STATE / NODE STATUS\n// =====================================================\n\ncontext.set(\"curtain\", state);\n\nnode.status({\n    fill: state.jammed || state.ackTimeout ? \"red\" : state.ready ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text:\n        mode + \": \" +\n        (desired || \"BLOCKED\") +\n        \" / \" +\n        (state.actualPosition === null ? \"?\" : state.actualPosition + \"%\") +\n        \" | T=\" +\n        (state.temperature === null ? \"?\" : state.temperature + \"C\") +\n        \" | HOT=\" + state.hot\n});\n\n// =====================================================\n// 18. OUTPUT\n// Output 1: MQTT command\n// Output 2: Debug\n// =====================================================\n\nif (shouldSend) {\n\n    return [\n        {\n            topic: \"remcuatudong/command\",\n            payload: desired, retain: false, qos: \"0\"\n        },\n        debug(\"SEND \" + desired + \" (\" + mode + \")\")\n    ];\n}\n\nif (state.jammed) {\n    return finish(\"BLOCKED: JAMMED\");\n}\n\nreturn finish(\"Keep state (\" + mode + \")\");\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "context.set(\"curtain\", null);",
+    "finalize": "",
+    "libs": [],
+    "x": 1210,
+    "y": 340,
+    "wires": [
+      [
+        "39bfcaf8d7f2be83",
+        "aa50eba7974e105b"
+      ],
+      [
+        "90bfbe59a7ced663"
+      ]
+    ]
+  },
+  {
+    "id": "39bfcaf8d7f2be83",
+    "type": "mqtt out",
+    "z": "549db2216fda82ca",
+    "g": "5faa49c7110e35db",
+    "name": "MQTT · Gửi lệnh tới ESP32",
+    "topic": "remcuatudong/command",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "15f10a0000000002",
+    "x": 1560,
+    "y": 290,
+    "wires": []
+  },
+  {
+    "id": "aa50eba7974e105b",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "5faa49c7110e35db",
+    "name": "DBG · Lệnh gửi ESP32",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1560,
+    "y": 370,
+    "wires": []
+  },
+  {
+    "id": "90bfbe59a7ced663",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "5faa49c7110e35db",
+    "name": "DBG · Quyết định và vùng trễ",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1560,
+    "y": 450,
+    "wires": []
+  },
+  {
+    "id": "5cad08d57896b436",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Trạng thái rèm",
+    "topic": "remcuatudong/status",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 270,
+    "y": 250,
+    "wires": [
+      [
+        "e0cf5f12b3a4a344",
+        "77beabc70f4310e4"
+      ]
+    ]
+  },
+  {
+    "id": "e0cf5f12b3a4a344",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DBG · Trạng thái",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "149a7f47cce2baed",
+    "type": "inject",
+    "z": "549db2216fda82ca",
+    "g": "1eb27c1e64170142",
+    "name": "MỞ HẾT · 100%",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "remcuatudong/request/manual",
+    "payload": "OPEN",
+    "payloadType": "str",
+    "x": 330,
+    "y": 1120,
+    "wires": [
+      [
+        "19c6945c778391ec"
+      ]
+    ]
+  },
+  {
+    "id": "6db1c54e2040c198",
+    "type": "inject",
+    "z": "549db2216fda82ca",
+    "g": "1eb27c1e64170142",
+    "name": "ĐÓNG · 0%",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "remcuatudong/request/manual",
+    "payload": "CLOSE",
+    "payloadType": "str",
+    "x": 330,
+    "y": 960,
+    "wires": [
+      [
+        "19c6945c778391ec"
+      ]
+    ]
+  },
+  {
+    "id": "81e455cc5d66ed70",
+    "type": "inject",
+    "z": "549db2216fda82ca",
+    "g": "5246b509a5061790",
+    "name": "Heartbeat ALIVE · 2 giây",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.3,
+    "topic": "remcuatudong/controller/heartbeat",
+    "payload": "ALIVE",
+    "payloadType": "str",
+    "x": 310,
+    "y": 800,
+    "wires": [
+      [
+        "7789adbee0910fe7"
+      ]
+    ]
+  },
+  {
+    "id": "7789adbee0910fe7",
+    "type": "mqtt out",
+    "z": "549db2216fda82ca",
+    "g": "5246b509a5061790",
+    "name": "MQTT · Heartbeat",
+    "topic": "remcuatudong/controller/heartbeat",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "15f10a0000000002",
+    "x": 650,
+    "y": 800,
+    "wires": []
+  },
+  {
+    "id": "1ac3c3069c4c2016",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "ESP32 online/offline",
+    "topic": "remcuatudong/availability",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 270,
+    "y": 570,
+    "wires": [
+      [
+        "3e1c0d132b56a59c",
+        "676d7ba803598e12"
+      ]
+    ]
+  },
+  {
+    "id": "676d7ba803598e12",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DBG · Online/offline",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 560,
+    "wires": []
+  },
+  {
+    "id": "319cf63b70767959",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DHT22 · nhiệt độ",
+    "topic": "remcuatudong/sensor/temperature",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 270,
+    "y": 330,
+    "wires": [
+      [
+        "6275bbba3133129a",
+        "6bc20b3fc284a508"
+      ]
+    ]
+  },
+  {
+    "id": "6275bbba3133129a",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DBG · Nhiệt độ",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "e5e881a6eeb3099b",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DHT22 · độ ẩm",
+    "topic": "remcuatudong/sensor/humidity",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 270,
+    "y": 410,
+    "wires": [
+      [
+        "39fa6cf4eaa5f989",
+        "b8cf63d8692c7c77"
+      ]
+    ]
+  },
+  {
+    "id": "39fa6cf4eaa5f989",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DBG · Độ ẩm",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "1ee2d4a3ffe99a11",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Lỗi LDR giả lập",
+    "topic": "remcuatudong/event/fault",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 270,
+    "y": 650,
+    "wires": [
+      [
+        "232758955958d7f5",
+        "377406fe0c2dbd72"
+      ]
+    ]
+  },
+  {
+    "id": "377406fe0c2dbd72",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DBG · Lỗi LDR",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "047391dbcd072a7c",
+    "type": "blynk-iot-out-write",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V0 · Ánh sáng ADC",
+    "pin": "0",
+    "pinmode": 0,
+    "client": "1423a1dbdc23e763",
+    "x": 1215,
+    "y": 740,
+    "wires": []
+  },
+  {
+    "id": "fdc3d4a702734beb",
+    "type": "blynk-iot-out-write",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V1 · Nhiệt độ",
+    "pin": "1",
+    "pinmode": 0,
+    "client": "1423a1dbdc23e763",
+    "x": 1215,
+    "y": 820,
+    "wires": []
+  },
+  {
+    "id": "a6673d7f52ea5eec",
+    "type": "blynk-iot-out-write",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V2 · Độ ẩm",
+    "pin": "2",
+    "pinmode": 0,
+    "client": "1423a1dbdc23e763",
+    "x": 1215,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "bb004f0917be4611",
+    "type": "blynk-iot-out-write",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V4 · Trạng thái rèm",
+    "pin": "4",
+    "pinmode": 0,
+    "client": "1423a1dbdc23e763",
+    "x": 1215,
+    "y": 980,
+    "wires": []
+  },
+  {
+    "id": "836baaa8c88eb92f",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Độ mở báo về (%)",
+    "topic": "remcuatudong/position",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 270,
+    "y": 490,
+    "wires": [
+      [
+        "287c07bead489abc",
+        "3cf274c0ec9810a6"
+      ]
+    ]
+  },
+  {
+    "id": "3cf274c0ec9810a6",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "DBG · Độ mở báo về",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "827d6b55ec983bb2",
+    "type": "inject",
+    "z": "549db2216fda82ca",
+    "g": "1eb27c1e64170142",
+    "name": "MỞ NỬA · 50%",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "remcuatudong/request/manual",
+    "payload": "SET:50",
+    "payloadType": "str",
+    "x": 330,
+    "y": 1040,
+    "wires": [
+      [
+        "19c6945c778391ec"
+      ]
+    ]
+  },
+  {
+    "id": "8a4ddea3b0b5912f",
+    "type": "inject",
+    "z": "549db2216fda82ca",
+    "g": "5faa49c7110e35db",
+    "name": "Kiểm tra ADC / TTL / ACK · 1 giây",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.3,
+    "topic": "remcuatudong/controller/tick",
+    "payload": "",
+    "payloadType": "str",
+    "x": 1070,
+    "y": 600,
+    "wires": [
+      [
+        "d1895798adb5f32b"
+      ]
+    ]
+  },
+  {
+    "id": "8dc54d0bc097ed72",
+    "type": "blynk-iot-out-write",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V5 · Độ mở báo về",
+    "pin": "5",
+    "pinmode": 0,
+    "client": "1423a1dbdc23e763",
+    "x": 1215,
+    "y": 1060,
+    "wires": []
+  },
+  {
+    "id": "e34f82d2ceb7db26",
+    "type": "blynk-iot-in-write",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V3 · Nhận độ mở yêu cầu",
+    "pin": "3",
+    "pin_all": 0,
+    "client": "1423a1dbdc23e763",
+    "x": 1055,
+    "y": 1170,
+    "wires": [
+      [
+        "846b7d796b307c6c"
+      ]
+    ]
+  },
+  {
+    "id": "846b7d796b307c6c",
+    "type": "function",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V3 → SET:n · lệnh tay 30 giây",
+    "func": "let value = msg.payload;\n// Some Blynk versions emit one value in an array.\nif (Array.isArray(value) && value.length === 1) value = value[0];\nif ((value === undefined || value === null) && Array.isArray(msg.arrayOfValues) && msg.arrayOfValues.length === 1) value = msg.arrayOfValues[0];\nif (typeof value !== \"string\" && typeof value !== \"number\") {\n    node.warn(\"V3: cần số nguyên 0–100%\");\n    return null;\n}\nconst text = String(value).trim();\nif (!/^\\d{1,3}$/.test(text) || Number(text) > 100) {\n    node.warn(\"V3 không hợp lệ: \" + text);\n    return null;\n}\nmsg.topic = \"remcuatudong/request/manual\";\nmsg.payload = \"SET:\" + Number(text);\nmsg.ttlMs = 30000;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1325,
+    "y": 1170,
+    "wires": [
+      [
+        "d49d1017299fb6a7",
+        "972b2af3ca5e438f"
+      ]
+    ]
+  },
+  {
+    "id": "972b2af3ca5e438f",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "DBG · Yêu cầu SET:n",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1585,
+    "y": 1230,
+    "wires": []
+  },
+  {
+    "id": "bbc310d72f452461",
+    "type": "link in",
+    "z": "549db2216fda82ca",
+    "g": "5faa49c7110e35db",
+    "name": "Nhận dữ liệu và yêu cầu cho bộ phân xử",
+    "links": [
+      "7af91dcf6d296064",
+      "77beabc70f4310e4",
+      "287c07bead489abc",
+      "3e1c0d132b56a59c",
+      "232758955958d7f5",
+      "d49d1017299fb6a7",
+      "19c6945c778391ec",
+      "ca886699977b935b",
+      "6bc20b3fc284a508"
+    ],
+    "x": 970,
+    "y": 340,
+    "wires": [
+      [
+        "d1895798adb5f32b"
+      ]
+    ]
+  },
+  {
+    "id": "31f4fb95510fa5af",
+    "type": "link in",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "Dữ liệu MQTT cho Blynk V0",
+    "links": [
+      "7af91dcf6d296064"
+    ],
+    "x": 955,
+    "y": 740,
+    "wires": [
+      [
+        "047391dbcd072a7c"
+      ]
+    ]
+  },
+  {
+    "id": "56209b977322664b",
+    "type": "link in",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "Dữ liệu MQTT cho Blynk V1",
+    "links": [
+      "6bc20b3fc284a508"
+    ],
+    "x": 955,
+    "y": 820,
+    "wires": [
+      [
+        "fdc3d4a702734beb"
+      ]
+    ]
+  },
+  {
+    "id": "56da4053308b5a39",
+    "type": "link in",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "Dữ liệu MQTT cho Blynk V2",
+    "links": [
+      "b8cf63d8692c7c77"
+    ],
+    "x": 955,
+    "y": 900,
+    "wires": [
+      [
+        "a6673d7f52ea5eec"
+      ]
+    ]
+  },
+  {
+    "id": "d0cf38e468a6cad9",
+    "type": "link in",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "Dữ liệu MQTT cho Blynk V4",
+    "links": [
+      "77beabc70f4310e4"
+    ],
+    "x": 955,
+    "y": 980,
+    "wires": [
+      [
+        "bb004f0917be4611"
+      ]
+    ]
+  },
+  {
+    "id": "bc38e1cc125de018",
+    "type": "link in",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "Dữ liệu MQTT cho Blynk V5",
+    "links": [
+      "287c07bead489abc"
+    ],
+    "x": 955,
+    "y": 1060,
+    "wires": [
+      [
+        "8dc54d0bc097ed72"
+      ]
+    ]
+  },
+  {
+    "id": "7af91dcf6d296064",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Chuyển tiếp: LDR · ánh sáng ADC",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461",
+      "31f4fb95510fa5af"
+    ],
+    "x": 450,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "77beabc70f4310e4",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Chuyển tiếp: Trạng thái rèm",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461",
+      "d0cf38e468a6cad9"
+    ],
+    "x": 450,
+    "y": 275,
+    "wires": []
+  },
+  {
+    "id": "6bc20b3fc284a508",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Chuyển tiếp: DHT22 · nhiệt độ",
+    "mode": "link",
+    "links": [
+      "56209b977322664b",
+      "bbc310d72f452461"
+    ],
+    "x": 450,
+    "y": 355,
+    "wires": []
+  },
+  {
+    "id": "b8cf63d8692c7c77",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Chuyển tiếp: DHT22 · độ ẩm",
+    "mode": "link",
+    "links": [
+      "56da4053308b5a39"
+    ],
+    "x": 450,
+    "y": 435,
+    "wires": []
+  },
+  {
+    "id": "287c07bead489abc",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Chuyển tiếp: Độ mở báo về (%)",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461",
+      "bc38e1cc125de018"
+    ],
+    "x": 450,
+    "y": 515,
+    "wires": []
+  },
+  {
+    "id": "3e1c0d132b56a59c",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Chuyển tiếp: ESP32 online/offline",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461"
+    ],
+    "x": 450,
+    "y": 595,
+    "wires": []
+  },
+  {
+    "id": "232758955958d7f5",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "2845b5057508a9ec",
+    "name": "Chuyển tiếp: Lỗi LDR giả lập",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461"
+    ],
+    "x": 450,
+    "y": 675,
+    "wires": []
+  },
+  {
+    "id": "d49d1017299fb6a7",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "4133a8cd16aacfbe",
+    "name": "V3 đã chuẩn hóa → bộ phân xử",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461"
+    ],
+    "x": 1535,
+    "y": 1170,
+    "wires": []
+  },
+  {
+    "id": "19c6945c778391ec",
+    "type": "link out",
+    "z": "549db2216fda82ca",
+    "g": "1eb27c1e64170142",
+    "name": "Nút thử thủ công → bộ phân xử",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461"
+    ],
+    "x": 690,
+    "y": 1040,
+    "wires": []
+  },
+  {
+    "id": "15f10a0000000002",
+    "type": "mqtt-broker",
+    "name": "HiveMQ Public - Nhóm 15",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {}
+  },
+  {
+    "id": "1423a1dbdc23e763",
+    "type": "blynk-iot-client",
+    "name": "setupblynkwrite",
+    "path": "blynk.cloud",
+    "key": "",
+    "tmpl": "TMPL6FDST61cu",
+    "dbg_all": false,
+    "dbg_log": false,
+    "dbg_prop": false,
+    "dbg_sync": false,
+    "dbg_low": false,
+    "dbg_pins": "",
+    "multi_cmd": false,
+    "enabled": false
+  },
+  {
+    "id": "cc22000000000001",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "name": "JSON trạng thái + xác nhận đích",
+    "x": 320,
+    "y": 1230,
+    "wires": [
+      [
+        "d1895798adb5f32b"
+      ]
+    ],
+    "topic": "remcuatudong/state",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "cc22000000000002",
+    "type": "mqtt in",
+    "z": "549db2216fda82ca",
+    "name": "Khóa JAMMED / mở khóa CLEARED",
+    "x": 320,
+    "y": 1280,
+    "wires": [
+      [
+        "d1895798adb5f32b"
+      ]
+    ],
+    "topic": "remcuatudong/event/jam",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "cc22000000000003",
+    "type": "inject",
+    "z": "549db2216fda82ca",
+    "name": "Resync sau kiểm tra · hủy lệnh cũ",
+    "x": 290,
+    "y": 1330,
+    "wires": [
+      [
+        "d1895798adb5f32b"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "remcuatudong/controller/resync",
+    "payload": "",
+    "payloadType": "str",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.5
+  },
+  {
+    "id": "cc22000000000004",
+    "type": "status",
+    "z": "549db2216fda82ca",
+    "name": "Kết nối MQTT → hủy lệnh khi thay đổi",
+    "x": 650,
+    "y": 1330,
+    "wires": [
+      [
+        "d1895798adb5f32b"
+      ]
+    ],
+    "scope": [
+      "1ac3c3069c4c2016"
+    ]
+  },
+  {
+    "id": "cc22000000000005",
+    "type": "inject",
+    "z": "549db2216fda82ca",
+    "name": "Đồng hồ lịch · 1 giây",
+    "x": 290,
+    "y": 1400,
+    "wires": [
+      [
+        "cc22000000000006"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "remcuatudong/schedule/tick",
+    "payload": "",
+    "payloadType": "str",
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5
+  },
+  {
+    "id": "cc22000000000006",
+    "type": "function",
+    "z": "549db2216fda82ca",
+    "name": "Lịch VN · mở 06:00 / đóng 18:00",
+    "x": 690,
+    "y": 1400,
+    "wires": [
+      [
+        "d1895798adb5f32b"
+      ],
+      [
+        "cc22000000000007"
+      ]
+    ],
+    "func": "// Node-RED Function; output 1 -> controller; output 2 -> diagnostics.\n// Edit these two future times for the demo. Equal times are an error.\nconst TIMEZONE = \"Asia/Ho_Chi_Minh\";\nconst OPEN_AT = \"06:00\";\nconst CLOSE_AT = \"18:00\";\nconst TTL_MS = 60000;\nconst valid = value => /^([01]\\d|2[0-3]):[0-5]\\d$/.test(value);\nif (!valid(OPEN_AT) || !valid(CLOSE_AT) || OPEN_AT === CLOSE_AT) {\n    node.status({fill: \"red\", shape: \"ring\", text: \"Invalid/conflicting OPEN_AT and CLOSE_AT\"});\n    node.error(\"Schedule: use two distinct HH:mm times\", msg);\n    return null;\n}\nconst now = Date.now();\nlet startedAt = context.get(\"startedAt\");\nif (typeof startedAt !== \"number\") {\n    startedAt = now;\n    context.set(\"startedAt\", startedAt);\n}\nconst t = {};\nfor (const p of new Intl.DateTimeFormat(\"en-GB\", {timeZone: TIMEZONE,\n    year: \"numeric\", month: \"2-digit\", day: \"2-digit\", hour: \"2-digit\",\n    minute: \"2-digit\", hourCycle: \"h23\"}).formatToParts(new Date(now))) t[p.type] = p.value;\nconst today = `${t.year}-${t.month}-${t.day}`;\nconst clock = `${t.hour}:${t.minute}`;\n// Vietnam is UTC+07:00. The comparison window is anchored to the scheduled minute.\nconst midnight = Date.UTC(Number(t.year), Number(t.month) - 1, Number(t.day)) - 7 * 3600000;\nconst ledger = flow.get(\"sv2ScheduleLedger\") || {};\nfor (const [action, time] of [[\"OPEN\", OPEN_AT], [\"CLOSE\", CLOSE_AT]]) {\n    const [hour, minute] = time.split(\":\").map(Number);\n    const scheduledAt = midnight + (hour * 60 + minute) * 60000;\n    const key = `${today}|${action}`;\n    if (scheduledAt <= startedAt || now < scheduledAt || now >= scheduledAt + TTL_MS || ledger[key]) continue;\n    ledger[key] = scheduledAt;\n    try {\n        // Save before emitting. Persistence across a process restart depends on\n        // the configured default context store; disk caching is not crash atomic.\n        flow.set(\"sv2ScheduleLedger\", ledger);\n    } catch (error) {\n        node.error(\"Schedule ledger write failed: \" + error.message, msg);\n        node.status({fill: \"red\", shape: \"ring\", text: \"Ledger error: request blocked\"});\n        return null;\n    }\n    const request = {topic: \"remcuatudong/request/schedule\", payload: action,\n        scheduledAt, validUntil: scheduledAt + TTL_MS, scheduleDate: today, source: \"schedule\", retain: false};\n    node.status({fill: \"blue\", shape: \"dot\", text: `${action} ${today} ${time} VN`});\n    return [request, {topic: \"sv2/schedule\", payload: {action, scheduledAt,\n        validUntil: request.validUntil, timezone: TIMEZONE}}];\n}\nnode.status({fill: \"green\", shape: \"dot\", text: `${clock} VN | OPEN ${OPEN_AT} / CLOSE ${CLOSE_AT}`});\nreturn null;\n",
+    "outputs": 2,
+    "initialize": "context.set(\"startedAt\", Date.now());",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "cc22000000000007",
+    "type": "debug",
+    "z": "549db2216fda82ca",
+    "name": "LỊCH ĐÃ ĐẾN HẠN",
+    "x": 1060,
+    "y": 1400,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg"
+  },
+  {
+    "id": "115bd1b3ac0c44b1",
+    "type": "tab",
+    "label": "Telegram_SmartCurtain",
+    "disabled": true,
+    "info": "Configure Telegram bot token and chat allow-list, then enable this tab. /trangthai reads ESP32 state; alerts are deduplicated. TEST injects do not reset the ESP32.",
+    "env": []
+  },
+  {
+    "id": "2cf4f91409de755e",
+    "type": "debug",
+    "z": "115bd1b3ac0c44b1",
+    "name": "DBG - Tin nhắn Telegram",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 520,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "f3d2382032413105",
+    "type": "telegram receiver",
+    "z": "115bd1b3ac0c44b1",
+    "name": "Receiver",
+    "bot": "e1fee43c79d6c10f",
+    "saveDataDir": "",
+    "filterCommands": false,
+    "hasinput": false,
+    "inputs": 0,
+    "handleallupdates": false,
+    "handleprocessupdates": false,
+    "x": 240,
+    "y": 380,
+    "wires": [
+      [
+        "021a4c2d70c7fbec",
+        "2cf4f91409de755e"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "021a4c2d70c7fbec",
+    "type": "function",
+    "z": "115bd1b3ac0c44b1",
+    "name": "Trả lời trạng thái",
+    "func": "const p = msg.payload;\nif (!p || p.type !== \"message\" || typeof p.content !== \"string\" || !p.chatId) return null;\nflow.set(\"telegram_chatId\", p.chatId);\nlet text = \"Gõ /trangthai để xem trạng thái rèm.\";\nif (/^\\/trangthai(?:@\\w+)?$/i.test(p.content.trim())) {\n    const s = flow.get(\"curtain_status\") || {};\n    const fresh = s.availability === \"ONLINE\" && s.liveAt > 0 && Date.now() - s.liveAt <= 7000;\n    text = [\"SMARTCURTAIN: dữ liệu ESP32 báo về gần nhất\",\n        \"Kết nối: \" + (fresh ? \"ONLINE · có phản hồi mới\" : \"CHƯA XÁC NHẬN ONLINE\"),\n        \"Trạng thái: \" + (s.status || \"Chưa có\"),\n        \"Độ mở ước tính: \" + (s.position !== undefined ? s.position + \"%\" : \"Chưa có\"),\n        \"Lỗi: \" + (s.device ? s.device.fault : \"Chưa có\")].join(\"\\n\");\n    if (!fresh) text += \"\\nDữ liệu có thể đã cũ; chưa xác nhận rèm đang ở vị trí này.\";\n    if (s.device && s.device.awaiting_command) text += \"\\nĐang dừng, chờ lệnh mới.\";\n}\nmsg.payload = {chatId: p.chatId, type: \"message\", content: text};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 340,
+    "wires": [
+      [
+        "09bac2aaf2afa6b1"
+      ]
+    ]
+  },
+  {
+    "id": "09bac2aaf2afa6b1",
+    "type": "telegram sender",
+    "z": "115bd1b3ac0c44b1",
+    "name": "sender",
+    "bot": "e1fee43c79d6c10f",
+    "haserroroutput": false,
+    "outputs": 1,
+    "x": 750,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7a424b89325f1c8c",
+    "type": "mqtt in",
+    "z": "115bd1b3ac0c44b1",
+    "name": "Nhận trạng thái SmartCurtain",
+    "topic": "remcuatudong/#",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "15f10a0000000002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 240,
+    "y": 260,
+    "wires": [
+      [
+        "b8bd0e44824ecd2b",
+        "c4cdaa85f25786fe"
+      ]
+    ]
+  },
+  {
+    "id": "b8bd0e44824ecd2b",
+    "type": "function",
+    "z": "115bd1b3ac0c44b1",
+    "name": "Lưu trạng thái MQTT",
+    "func": "const s = flow.get(\"curtain_status\") || {};\nconst topic = String(msg.topic || \"\");\nif (topic === \"remcuatudong/state\") {\n    let d = msg.payload;\n    try { if (typeof d === \"string\") d = JSON.parse(d); } catch (_) { return null; }\n    if (!d || !Number.isInteger(d.position) || d.position < 0 || d.position > 100 ||\n        typeof d.jammed !== \"boolean\" || typeof d.moving !== \"boolean\" ||\n        typeof d.awaiting_command !== \"boolean\" || typeof d.status !== \"string\") return null;\n    s.device = d;\n    s.status = d.status;\n    s.position = d.position;\n    if (msg.retain !== true) s.liveAt = Date.now();\n} else if (topic === \"remcuatudong/availability\") {\n    const value = String(msg.payload).trim().toUpperCase();\n    if (![\"ONLINE\", \"OFFLINE\"].includes(value)) return null;\n    s.availability = value;\n    if (value === \"OFFLINE\") s.liveAt = 0;\n} else return null;\nflow.set(\"curtain_status\", s);\nreturn null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c4cdaa85f25786fe",
+    "type": "function",
+    "z": "115bd1b3ac0c44b1",
+    "name": "Cảnh báo kẹt ",
+    "func": "const value = String(msg.payload).trim().toUpperCase();\nconst isTest = !msg.topic && [\"TEST_JAM\", \"TEST_CLEAR\"].includes(value);\nlet jammed;\nif (isTest) jammed = value === \"TEST_JAM\";\nelse {\n    // A retained event is historical. Use a new complete device snapshot instead.\n    if (msg.topic !== \"remcuatudong/state\" || msg.retain === true) return null;\n    let d = msg.payload;\n    try { if (typeof d === \"string\") d = JSON.parse(d); } catch (_) { return null; }\n    if (!d || typeof d.jammed !== \"boolean\" || typeof d.status !== \"string\" ||\n        typeof d.fault !== \"string\" || typeof d.moving !== \"boolean\") return null;\n    if (d.jammed && (d.status !== \"JAMMED\" || d.fault === \"NONE\" || d.moving)) return null;\n    if (!d.jammed && d.fault !== \"NONE\") return null;\n    jammed = d.jammed;\n}\nconst key = isTest ? \"testJamActive\" : \"deviceJamActive\";\nconst previous = context.get(key);\nif (previous === jammed) return null;\nif (!jammed && previous !== true) { context.set(key, false); return null; }\nconst chatId = flow.get(\"telegram_chatId\");\nif (!chatId) { node.warn(\"Gửi /trangthai cho bot trước để nhận cảnh báo.\"); return null; }\ncontext.set(key, jammed);\nmsg.payload = {chatId, type: \"message\", content: (isTest ? \"[TEST] Giả lập: \" : \"SmartCurtain: \") +\n    (jammed ? \"Phát hiện kẹt rèm. Hãy kiểm tra mô hình.\" : \"Đã nhận trạng thái xóa lỗi kẹt; chờ yêu cầu mới.\")};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 240,
+    "wires": [
+      [
+        "09bac2aaf2afa6b1"
+      ]
+    ]
+  },
+  {
+    "id": "5b7d7d9ffbbf8c22",
+    "type": "inject",
+    "z": "115bd1b3ac0c44b1",
+    "name": "test_jam",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "TEST_JAM",
+    "payloadType": "str",
+    "x": 260,
+    "y": 200,
+    "wires": [
+      [
+        "c4cdaa85f25786fe"
+      ]
+    ]
+  },
+  {
+    "id": "ad124925b73a0578",
+    "type": "inject",
+    "z": "115bd1b3ac0c44b1",
+    "name": "TEST Xóa lỗi kẹt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "TEST_CLEAR",
+    "payloadType": "str",
+    "x": 280,
+    "y": 120,
+    "wires": [
+      [
+        "c4cdaa85f25786fe"
+      ]
+    ]
+  },
+  {
+    "id": "e1fee43c79d6c10f",
+    "type": "telegram bot",
+    "botname": "smartcurtain_nhom15_bot",
+    "baseapiurl": "",
+    "testenvironment": false,
+    "updatemode": "polling",
+    "pollinterval": 300,
+    "usesocks": false,
+    "sockshost": "",
+    "socksprotocol": "socks5",
+    "socksport": 6667,
+    "socksusername": "anonymous",
+    "sockspassword": "",
+    "bothost": "",
+    "botpath": "",
+    "localbothost": "0.0.0.0",
+    "localbotport": 8443,
+    "publicbotport": 8443,
+    "privatekey": "",
+    "certificate": "",
+    "useselfsignedcertificate": false,
+    "sslterminated": false,
+    "verboselogging": false,
+    "chatids": "",
+    "usernames": ""
+  },
+  {
+    "id": "5c54b53ed304d73b",
+    "type": "tab",
+    "label": "Voice_SmartCurtain",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "8e19b0ace2fb9064",
+    "type": "group",
+    "z": "5c54b53ed304d73b",
+    "name": "TRANG NHẬN GIỌNG NÓI TRÊN CHORME",
+    "style": {
+      "label": true,
+      "fill": "#edf6f1",
+      "stroke": "#a3c6b0",
+      "color": "#315947"
+    },
+    "nodes": [
+      "4c1c382162c14043",
+      "af7defbf4aeecf8b",
+      "ad3e5e10d7b233e1",
+      "cd5a74e22d90e884"
+    ],
+    "x": 124,
+    "y": 79,
+    "w": 942,
+    "h": 152
+  },
+  {
+    "id": "1d8447597754b9c4",
+    "type": "group",
+    "z": "5c54b53ed304d73b",
+    "name": "CHUẨN HÓA VÀ GHÉP BỘ PHÂN XỬ",
+    "style": {
+      "label": true,
+      "fill": "#fff5e7",
+      "stroke": "#dbbd91",
+      "color": "#745326"
+    },
+    "nodes": [
+      "603acdc781651e6b",
+      "c16a053baaef4359",
+      "a4a3357ea7e2b3cb",
+      "5e479ef3424f28a7",
+      "8ca467169fa02c82",
+      "ca886699977b935b"
+    ],
+    "x": 124,
+    "y": 319,
+    "w": 1032,
+    "h": 302
+  },
+  {
+    "id": "4c1c382162c14043",
+    "type": "comment",
+    "z": "5c54b53ed304d73b",
+    "g": "8e19b0ace2fb9064",
+    "name": "http://127.0.0.1:1880/smartcurtain-voice",
+    "info": "",
+    "x": 510,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "af7defbf4aeecf8b",
+    "type": "http in",
+    "z": "5c54b53ed304d73b",
+    "g": "8e19b0ace2fb9064",
+    "name": "GET - trang voice",
+    "url": "/smartcurtain-voice",
+    "method": "get",
+    "upload": false,
+    "skipBodyParsing": false,
+    "swaggerDoc": "",
+    "x": 230,
+    "y": 190,
+    "wires": [
+      [
+        "ad3e5e10d7b233e1"
+      ]
+    ]
+  },
+  {
+    "id": "ad3e5e10d7b233e1",
+    "type": "function",
+    "z": "5c54b53ed304d73b",
+    "g": "8e19b0ace2fb9064",
+    "name": "Trang voice tiếng Việt",
+    "func": "msg.statusCode = 200;\nmsg.headers = {\"Content-Type\":\"text/html; charset=utf-8\",\"Cache-Control\":\"no-store\",\"X-Content-Type-Options\":\"nosniff\"};\nmsg.payload = \"<!doctype html>\\n<html lang=\\\"vi\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\">\\n<title>SmartCurtain · Điều khiển bằng giọng nói</title>\\n<style>\\n:root{font-family:Segoe UI,Arial,sans-serif;color:#173c36;background:#f4f7f4;line-height:1.5;font-synthesis:none}\\n*{box-sizing:border-box}body{margin:0}main{width:min(920px,100% - 40px);margin:36px auto 24px}\\n.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:20px}\\n.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#174f45;color:#eff8eb}.mark svg{width:25px;height:25px}\\n.tag{font-size:12px;letter-spacing:.09em;font-weight:700;border:1px solid #c6d9cd;padding:7px 11px;border-radius:100px;color:#42645b;white-space:nowrap}\\nh1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}\\n.intro{color:#5a7068;margin:0 0 24px;max-width:690px;font-size:16px}.card{background:white;border:1px solid #dce7df;border-radius:22px;box-shadow:0 10px 35px #163f3410;overflow:hidden}\\n.hero{display:grid;grid-template-columns:1fr 290px;align-items:center;gap:28px;padding:30px}.eyebrow{color:#5c766b;font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;margin:0 0 10px}\\n.hero h2{margin:0 0 10px;font-size:23px;line-height:1.3}.hero p{margin:0;color:#63766f;font-size:14px}\\n.mic{border:0;background:#194f45;color:white;border-radius:17px;padding:22px 20px;min-height:124px;width:100%;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;transition:background .18s,transform .18s}\\n.mic:hover:not(:disabled){background:#246657;transform:translateY(-1px)}.mic:focus-visible{outline:4px solid #b9db70;outline-offset:4px}.mic:disabled{opacity:.5;cursor:not-allowed}\\n.mic svg{width:32px;height:32px;flex:0 0 auto}.mic strong{display:block;font-size:19px}.mic small{display:block;color:#d7ebe3;font-size:12px;margin-top:3px}\\n.mic.listening{background:#a54e2d}.divider{height:1px;background:#e6eee8;margin:0 30px}\\n.commands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px 30px 28px}.phrase{border:1px solid #dce7df;border-radius:13px;padding:15px;background:#f9fbf9}\\n.phrase .number{font-size:23px;font-weight:750;letter-spacing:-.03em;display:block}.phrase .quote{font-size:13px;color:#536e62;display:block;margin-top:3px}\\n.results{margin-top:18px;padding:24px 28px}.status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}\\n.status-row h2{font-size:16px;margin:0}.badge{background:#edf4ee;color:#426151;border-radius:100px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}\\n.badge.ok{background:#e8f3d4;color:#3e5a1e}.badge.error{background:#fcece5;color:#954222}.badge.busy{background:#fff2cf;color:#795d13}\\n.readouts{display:grid;grid-template-columns:1fr 200px;gap:20px}.label{font-size:12px;font-weight:700;color:#6c8175;margin:0 0 8px}.heard{font-size:19px;overflow-wrap:anywhere;min-height:58px;margin:0}\\n.command-box{background:#f1f6ef;border-radius:12px;padding:14px 18px}.command{font-family:Consolas,monospace;font-size:23px;font-weight:750;margin:0}\\n.status-text{font-size:14px;color:#577063;margin:20px 0 0;padding-top:16px;border-top:1px solid #e6eee8;overflow-wrap:anywhere}\\n.note{font-size:12px;color:#6c7f74;margin:18px 4px 0}.foot{font-size:12px;color:#7b8c81;margin:20px 4px;text-align:center}\\n@media(max-width:650px){main{width:calc(100% - 28px);margin-top:22px}.top{margin-bottom:24px}.brand{font-size:18px}.hero{grid-template-columns:1fr;padding:22px;gap:20px}.hero h2{font-size:21px}.mic{min-height:100px}.divider{margin:0 22px}.commands{padding:18px 22px 22px;gap:8px}.phrase{padding:11px 8px}.phrase .number{font-size:21px}.phrase .quote{font-size:12px}.results{padding:22px}.readouts{grid-template-columns:1fr}.command-box{padding:12px 16px}.status-row{align-items:flex-start}.tag{font-size:10px;padding:6px 9px}.intro{font-size:14px}}\\n@media(prefers-reduced-motion:reduce){*{transition:none!important}}\\n</style>\\n</head>\\n<body>\\n<main>\\n  <header class=\\\"top\\\">\\n    <div class=\\\"brand\\\"><span class=\\\"mark\\\" aria-hidden=\\\"true\\\"><svg viewBox=\\\"0 0 28 28\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.6\\\"><path d=\\\"M3 5h22M5 5v18l6-5V5M23 5v18l-6-5V5M14 5v18\\\"/></svg></span>SmartCurtain</div>\\n    <span class=\\\"tag\\\">NHÓM 15 · VOICE</span>\\n  </header>\\n  <h1>Nói để điều khiển rèm.</h1>\\n  <p class=\\\"intro\\\">Bấm micro, nói một câu trong ba mẫu dưới đây. Mỗi lần nghe chỉ tạo một yêu cầu điều khiển.</p>\\n  <section class=\\\"card\\\" aria-labelledby=\\\"listen-heading\\\">\\n    <div class=\\\"hero\\\">\\n      <div><p class=\\\"eyebrow\\\">Tiếng Việt · 0 / 50 / 100%</p><h2 id=\\\"listen-heading\\\">Sẵn sàng nghe lệnh</h2><p>Cho phép sử dụng micro khi Chrome hỏi. Nói rõ một câu rồi chờ kết quả.</p></div>\\n      <button id=\\\"mic\\\" class=\\\"mic\\\" type=\\\"button\\\" aria-label=\\\"Bắt đầu nói\\\" aria-pressed=\\\"false\\\">\\n        <svg viewBox=\\\"0 0 32 32\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.8\\\" aria-hidden=\\\"true\\\"><rect x=\\\"11\\\" y=\\\"3\\\" width=\\\"10\\\" height=\\\"17\\\" rx=\\\"5\\\"/><path d=\\\"M7 15v2a9 9 0 0 0 18 0v-2M16 26v4M11 30h10\\\"/></svg>\\n        <span><strong id=\\\"mic-label\\\">Bắt đầu nói</strong><small id=\\\"mic-hint\\\">Bấm để bật micro</small></span>\\n      </button>\\n    </div>\\n    <div class=\\\"divider\\\"></div>\\n    <div class=\\\"commands\\\" aria-label=\\\"Các câu lệnh được hỗ trợ\\\">\\n      <div class=\\\"phrase\\\"><span class=\\\"number\\\">0%</span><span class=\\\"quote\\\">“Đóng rèm”</span></div>\\n      <div class=\\\"phrase\\\"><span class=\\\"number\\\">50%</span><span class=\\\"quote\\\">“Mở nửa rèm”</span></div>\\n      <div class=\\\"phrase\\\"><span class=\\\"number\\\">100%</span><span class=\\\"quote\\\">“Mở hết rèm”</span></div>\\n    </div>\\n  </section>\\n  <section class=\\\"card results\\\" aria-labelledby=\\\"result-heading\\\">\\n    <div class=\\\"status-row\\\"><h2 id=\\\"result-heading\\\">Kết quả nhận lệnh</h2><span id=\\\"badge\\\" class=\\\"badge\\\">Sẵn sàng</span></div>\\n    <div class=\\\"readouts\\\">\\n      <div><p class=\\\"label\\\">TRÌNH DUYỆT NGHE ĐƯỢC</p><p id=\\\"heard\\\" class=\\\"heard\\\" aria-live=\\\"polite\\\">Chưa có câu nói.</p></div>\\n      <div class=\\\"command-box\\\"><p class=\\\"label\\\">YÊU CẦU ĐÃ CHUẨN HÓA</p><p id=\\\"command\\\" class=\\\"command\\\" aria-live=\\\"polite\\\">—</p></div>\\n    </div>\\n    <p id=\\\"status-text\\\" class=\\\"status-text\\\" role=\\\"status\\\">Bắt đầu bằng cách bấm micro và nói một câu mẫu.</p>\\n  </section>\\n  <p class=\\\"note\\\">Yêu cầu được đưa vào Node-RED. Độ mở rèm cần được xác nhận bằng phản hồi thiết bị trên Blynk/Wokwi.</p>\\n  <p class=\\\"foot\\\">Giữ Node-RED chạy. Nhận dạng giọng nói dùng dịch vụ của trình duyệt và cần Internet.</p>\\n</main>\\n<script>\\n(function () {\\n  \\\"use strict\\\";\\n  const mic = document.getElementById(\\\"mic\\\");\\n  const micLabel = document.getElementById(\\\"mic-label\\\");\\n  const micHint = document.getElementById(\\\"mic-hint\\\");\\n  const heard = document.getElementById(\\\"heard\\\");\\n  const command = document.getElementById(\\\"command\\\");\\n  const badge = document.getElementById(\\\"badge\\\");\\n  const statusText = document.getElementById(\\\"status-text\\\");\\n  const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;\\n  let listening = false;\\n  let submitting = false;\\n  let sent = false;\\n  let failed = false;\\n\\n  function status(text, kind, label) {\\n    statusText.textContent = text;\\n    badge.className = \\\"badge\\\" + (kind ? \\\" \\\" + kind : \\\"\\\");\\n    badge.textContent = label || \\\"Sẵn sàng\\\";\\n  }\\n  function micState(active) {\\n    listening = active;\\n    mic.classList.toggle(\\\"listening\\\", active);\\n    mic.setAttribute(\\\"aria-pressed\\\", String(active));\\n    mic.setAttribute(\\\"aria-label\\\", active ? \\\"Dừng nghe\\\" : \\\"Bắt đầu nói\\\");\\n    micLabel.textContent = active ? \\\"Đang nghe…\\\" : \\\"Bắt đầu nói\\\";\\n    micHint.textContent = active ? \\\"Nói một câu, hoặc bấm để dừng\\\" : \\\"Bấm để bật micro\\\";\\n  }\\n  if (!SpeechAPI || !window.isSecureContext) {\\n    mic.disabled = true;\\n    status(\\\"Hãy mở trang bằng Chrome trên cùng máy đang chạy Node-RED, tại địa chỉ 127.0.0.1 hoặc localhost. Trình duyệt hiện tại chưa sẵn sàng nhận giọng nói.\\\", \\\"error\\\", \\\"Chưa hỗ trợ\\\");\\n    return;\\n  }\\n  const recognition = new SpeechAPI();\\n  recognition.lang = \\\"vi-VN\\\";\\n  recognition.continuous = false;\\n  recognition.interimResults = true;\\n  recognition.maxAlternatives = 1;\\n\\n  async function submit(transcript) {\\n    submitting = true;\\n    mic.disabled = true;\\n    status(\\\"Đang chuẩn hóa yêu cầu trong Node-RED…\\\", \\\"busy\\\", \\\"Đang xử lý\\\");\\n    const abort = new AbortController();\\n    const timer = window.setTimeout(function () { abort.abort(); }, 6000);\\n    try {\\n      const endpoint = window.location.pathname.replace(/\\\\/$/, \\\"\\\") + \\\"/command\\\";\\n      const response = await fetch(endpoint, {\\n        method: \\\"POST\\\",\\n        headers: { \\\"Content-Type\\\": \\\"application/json\\\" },\\n        body: JSON.stringify({ transcript: transcript }),\\n        signal: abort.signal\\n      });\\n      const result = await response.json();\\n      if (!response.ok || !result.ok) throw new Error(result.message || \\\"Node-RED chưa chấp nhận câu lệnh.\\\");\\n      command.textContent = result.command;\\n      status(\\\"Đã tạo yêu cầu \\\" + result.command + \\\". Xem Debug trong Node-RED và chờ phản hồi của thiết bị.\\\", \\\"ok\\\", \\\"Đã nhận lệnh\\\");\\n    } catch (error) {\\n      command.textContent = \\\"—\\\";\\n      const message = error.name === \\\"AbortError\\\"\\n        ? \\\"Node-RED chưa phản hồi. Kiểm tra cửa sổ đang chạy Node-RED trước khi thử lại.\\\"\\n        : error.message;\\n      status(message, \\\"error\\\", \\\"Chưa gửi được\\\");\\n    } finally {\\n      window.clearTimeout(timer);\\n      submitting = false;\\n      mic.disabled = false;\\n    }\\n  }\\n  mic.addEventListener(\\\"click\\\", function () {\\n    if (submitting) return;\\n    if (listening) { recognition.stop(); return; }\\n    sent = false;\\n    failed = false;\\n    heard.textContent = \\\"Đang chờ giọng nói…\\\";\\n    command.textContent = \\\"—\\\";\\n    try { recognition.start(); }\\n    catch (_error) {\\n      micState(false);\\n      status(\\\"Micro đang bận. Chờ một chút rồi bấm lại.\\\", \\\"error\\\", \\\"Chưa nghe được\\\");\\n    }\\n  });\\n  recognition.onstart = function () {\\n    micState(true);\\n    status(\\\"Đang nghe. Nói “đóng rèm”, “mở nửa rèm” hoặc “mở hết rèm”.\\\", \\\"busy\\\", \\\"Đang nghe\\\");\\n  };\\n  recognition.onresult = function (event) {\\n    let text = \\\"\\\";\\n    let finalText = \\\"\\\";\\n    for (let i = 0; i < event.results.length; i++) {\\n      text += event.results[i][0].transcript + \\\" \\\";\\n      if (event.results[i].isFinal) finalText += event.results[i][0].transcript + \\\" \\\";\\n    }\\n    heard.textContent = text.trim() || \\\"Chưa nghe rõ.\\\";\\n    if (finalText.trim() && !sent) {\\n      sent = true;\\n      try { recognition.stop(); } catch (_error) {}\\n      submit(finalText.trim());\\n    }\\n  };\\n  recognition.onend = function () {\\n    micState(false);\\n    if (!sent && !failed && !submitting) status(\\\"Chưa nhận được câu nói rõ ràng. Bấm micro để thử lại.\\\", \\\"\\\", \\\"Chờ thử lại\\\");\\n  };\\n  recognition.onerror = function (event) {\\n    failed = true;\\n    micState(false);\\n    const errors = {\\n      \\\"not-allowed\\\": \\\"Chưa được dùng micro. Cho phép micro cho trang này trong cài đặt Chrome.\\\",\\n      \\\"service-not-allowed\\\": \\\"Trình duyệt chưa cho phép dịch vụ nhận dạng giọng nói. Thử Chrome trên máy này.\\\",\\n      \\\"audio-capture\\\": \\\"Không tìm thấy micro hoạt động. Kiểm tra micro trong Windows.\\\",\\n      \\\"no-speech\\\": \\\"Chưa nghe thấy giọng nói. Bấm micro và nói lại một câu mẫu.\\\",\\n      \\\"network\\\": \\\"Dịch vụ nhận dạng chưa kết nối. Kiểm tra Internet rồi thử lại.\\\",\\n      \\\"language-not-supported\\\": \\\"Dịch vụ chưa nhận được ngôn ngữ vi-VN trên trình duyệt này.\\\",\\n      \\\"aborted\\\": \\\"Đã dừng nghe. Bấm micro để bắt đầu lại.\\\"\\n    };\\n    status(errors[event.error] || (\\\"Chưa nhận dạng được: \\\" + event.error), \\\"error\\\", \\\"Cần thử lại\\\");\\n  };\\n})();\\n</script>\\n</body>\\n</html>\\n\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 190,
+    "wires": [
+      [
+        "cd5a74e22d90e884"
+      ]
+    ]
+  },
+  {
+    "id": "cd5a74e22d90e884",
+    "type": "http response",
+    "z": "5c54b53ed304d73b",
+    "g": "8e19b0ace2fb9064",
+    "name": "HTML -> Chrome",
+    "statusCode": "",
+    "headers": {},
+    "x": 950,
+    "y": 190,
+    "wires": []
+  },
+  {
+    "id": "603acdc781651e6b",
+    "type": "comment",
+    "z": "5c54b53ed304d73b",
+    "g": "1d8447597754b9c4",
+    "name": "Chọn Link In của controller đang chạy trước khi thử với ESP32.",
+    "info": "",
+    "x": 590,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "c16a053baaef4359",
+    "type": "http in",
+    "z": "5c54b53ed304d73b",
+    "g": "1d8447597754b9c4",
+    "name": "POST - câu nói",
+    "url": "/smartcurtain-voice/command",
+    "method": "post",
+    "upload": false,
+    "skipBodyParsing": false,
+    "swaggerDoc": "",
+    "x": 230,
+    "y": 440,
+    "wires": [
+      [
+        "a4a3357ea7e2b3cb"
+      ]
+    ]
+  },
+  {
+    "id": "a4a3357ea7e2b3cb",
+    "type": "function",
+    "z": "5c54b53ed304d73b",
+    "g": "1d8447597754b9c4",
+    "name": "Câu nói -> SET:0/50/100",
+    "func": "// Output 1: yêu cầu lệnh tay; output 2: trả JSON cho trang voice.\nconst req = msg.req || {};\nconst headers = req.headers || {};\nconst host = String(headers.host || \"\").toLowerCase();\nconst origin = String(headers.origin || \"\");\nconst remote = req.socket && req.socket.remoteAddress;\nconst localIPs = [\"127.0.0.1\", \"::1\", \"::ffff:127.0.0.1\"];\n\nfunction replyError(code, message) {\n    msg.statusCode = code;\n    msg.headers = {\"Content-Type\":\"application/json; charset=utf-8\", \"Cache-Control\":\"no-store\"};\n    msg.payload = {ok:false, message:message};\n    return [null, msg];\n}\nif (!/^(localhost|127\\.0\\.0\\.1)(:\\d+)?$/.test(host) ||\n    (remote && !localIPs.includes(remote)) ||\n    (origin !== \"http://\" + host && origin !== \"https://\" + host)) {\n    return replyError(403, \"Mở trang voice từ localhost hoặc 127.0.0.1 trên cùng máy Node-RED.\");\n}\nlet body = msg.payload;\nif (typeof body === \"string\") {\n    if (body.length > 2048) return replyError(400, \"Nội dung yêu cầu quá dài.\");\n    try { body = JSON.parse(body); }\n    catch (_error) { return replyError(400, \"Yêu cầu JSON chưa hợp lệ.\"); }\n}\nif (!body || Array.isArray(body) || typeof body !== \"object\" ||\n    typeof body.transcript !== \"string\") {\n    return replyError(400, \"Chưa có câu nói để xử lý.\");\n}\nconst transcript = body.transcript.trim();\nif (!transcript || transcript.length > 160) {\n    return replyError(400, \"Nói một câu ngắn theo mẫu.\");\n}\nconst text = transcript.toLowerCase().normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\").replace(/đ/g, \"d\")\n    .replace(/[.,!?;:]/g, \" \").replace(/\\s+/g, \" \").trim();\nconst phrases = new Map([\n    [\"dong het\",0], [\"dong rem\",0], [\"dong het rem\",0], [\"dong rem lai\",0],\n    [\"dong rem 0%\",0], [\"dong rem 0 phan tram\",0],\n    [\"mo nua rem\",50], [\"mo rem mot nua\",50], [\"mo nua\",50],\n    [\"mo rem 50%\",50], [\"mo 50%\",50],\n    [\"mo rem 50 phan tram\",50], [\"mo 50 phan tram\",50],\n    [\"mo rem nam muoi phan tram\",50], [\"mo nam muoi phan tram\",50],\n    [\"mo het\",100], [\"mo het rem\",100], [\"mo rem hoan toan\",100], [\"mo rem\",100],\n    [\"mo rem 100%\",100], [\"mo 100%\",100],\n    [\"mo rem 100 phan tram\",100], [\"mo 100 phan tram\",100],\n    [\"mo rem mot tram phan tram\",100], [\"mo mot tram phan tram\",100]\n]);\nif (!phrases.has(text)) {\n    return replyError(400, \"Chưa khớp câu mẫu. Hãy nói: đóng rèm, mở nửa rèm hoặc mở hết rèm.\");\n}\nconst percent = phrases.get(text);\nconst command = \"SET:\" + percent;\nconst request = {\n    topic:\"remcuatudong/request/manual\",\n    payload:command,\n    ttlMs:30000,\n    source:\"voice\",\n    transcript:transcript\n};\nmsg.statusCode = 200;\nmsg.headers = {\"Content-Type\":\"application/json; charset=utf-8\", \"Cache-Control\":\"no-store\"};\nmsg.payload = {\n    ok:true, command:command, percent:percent, transcript:transcript,\n    message:\"Đã tạo yêu cầu trong Node-RED; chưa phải xác nhận servo đã chạy.\"\n};\nnode.status({fill:\"green\", shape:\"dot\", text:command});\nreturn [request, msg];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 440,
+    "wires": [
+      [
+        "8ca467169fa02c82",
+        "ca886699977b935b"
+      ],
+      [
+        "5e479ef3424f28a7"
+      ]
+    ]
+  },
+  {
+    "id": "8ca467169fa02c82",
+    "type": "debug",
+    "z": "5c54b53ed304d73b",
+    "g": "1d8447597754b9c4",
+    "name": "VOICE - yêu cầu điều khiển",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 990,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "ca886699977b935b",
+    "type": "link out",
+    "z": "5c54b53ed304d73b",
+    "g": "1d8447597754b9c4",
+    "name": "Bộ phân xử SmartCurtain",
+    "mode": "link",
+    "links": [
+      "bbc310d72f452461"
+    ],
+    "x": 940,
+    "y": 500,
+    "wires": [],
+    "l": true
+  },
+  {
+    "id": "5e479ef3424f28a7",
+    "type": "http response",
+    "z": "5c54b53ed304d73b",
+    "g": "1d8447597754b9c4",
+    "name": "Kết quả chuẩn hóa -> Chrome",
+    "statusCode": "",
+    "headers": {},
+    "x": 990,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "e136a21bc8fae8a0",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "node-red-contrib-blynk-iot": "1.0.2",
+      "node-red-contrib-telegrambot": "19.0.3"
+    }
+  }
+]

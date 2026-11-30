@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Dung
+    Dung --> DangChay: lệnh hợp lệ
+    DangChay --> Dung: đúng hành trình hoặc hoàn tất vị trí giữa
+    DangChay --> Ket: hết 8 giây khi đi tới 0/100
+    Dung --> Ket: hai hành trình cùng bật
+    DangChay --> Ket: hai hành trình cùng bật
+    Ket --> Ket: lệnh tay/tự động bị chặn
+    Ket --> ChoLenhMoi: reset hợp lệ, CLEARED
+    DangChay --> ChoLenhMoi: reset dừng và hủy đích
+    ChoLenhMoi --> DangChay: lệnh MQTT chuyển động mới
