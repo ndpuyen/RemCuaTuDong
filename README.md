@@ -57,3 +57,35 @@ RemCuaTuDong/
 ├── TaiLieu/HinhVe/         # Sơ đồ kiến trúc 4 tầng, phân xử ưu tiên và lưu đồ firmware
 ├── test/                   # Bộ kiểm thử tự động firmware (C++) & runtime Node-RED (24/24 PASS)
 └── evidence/               # Log ghi nhận bản tin MQTT thực tế (.jsonl)
+```
+## 4. Hướng dẫn cài đặt và chạy mô phỏng
+Bước 1: Chạy Middleware (Node-RED)
+Yêu cầu đã cài Node.js (LTS).
+
+Chạy tệp Start-RemCuaTuDong.cmd ở thư mục gốc (hoặc cài gói trong nodered/package.json và import tệp nodered/RemCuaTuDong.json vào Node-RED tại http://127.0.0.1:1880).
+
+Vì lý do bảo mật, tệp RemCuaTuDong.json chia sẻ không chứa Auth Token / Bot Token:
+
+Mở node cấu hình Blynk (setupblynkwrite), điền Auth Token thiết bị và tích Enabled.
+
+Nếu dùng Telegram, bật tab Telegram_SmartCurtain và nhập Bot Token của bạn.
+
+Bấm Deploy và kiểm tra các node MQTT, Blynk, Telegram chuyển trạng thái connected.
+
+Bước 2: Build và chạy mô phỏng ESP32 trên Wokwi
+Mở thư mục dự án trong VS Code (đã cài tiện ích PlatformIO IDE và Wokwi Simulator).
+
+Kiểm tra chế độ mô phỏng trong platformio.ini:
+
+build_flags = -DCURTAIN_DEMO_AUTO_LIMITS=1 (mặc định): Tự xác nhận hoàn tất hai đầu hành trình theo mô hình vị trí servo để demo điều khiển mượt từ Blynk (0 → 50 → 100%) mà không cần gạt tay GPIO32/GPIO33.
+
+build_flags = -DCURTAIN_DEMO_AUTO_LIMITS=0: Bật kiểm thử công tắc hành trình thật trên Wokwi (GPIO32/GPIO33) và cơ chế phát hiện kẹt quá hạn 8 giây (JAMMED).
+
+Bấm PlatformIO: Build, sau đó nhấn F1 → chọn Wokwi: Start Simulator.
+
+Bước 3: Tương tác Tầng 4
+Blynk: Mở Dashboard thiết bị SmartCurtain để xem V0–V2, kéo thanh trượt V3 và quan sát phản hồi V4/V5.
+
+Giọng nói: Mở trình duyệt Google Chrome tại địa chỉ http://127.0.0.1:1880/smartcurtain-voice, cấp quyền micro và nói "Đóng rèm", "Mở nửa rèm" hoặc "Mở hết rèm".
+
+Telegram: Nhắn /trangthai cho bot để tra cứu trạng thái sống và đăng ký nhận cảnh báo kẹt tự động.
